@@ -189,9 +189,9 @@ jobs:
           MCPB_VERSION: '2.1.2'
         run: |
           stage="$RUNNER_TEMP/mcpb-stage"
-          mkdir -p "$stage/assets"
+          mkdir -p "$stage/plugins/getmattered/assets"
           cp -R manifest.json package.json package-lock.json LICENSE README.md dist "$stage/"
-          cp assets/logo-400.png "$stage/assets/"
+          cp plugins/getmattered/assets/logo.png "$stage/plugins/getmattered/assets/"
           (cd "$stage" && npm ci --omit=dev --ignore-scripts --no-audit --no-fund)
           npm install --prefix "$RUNNER_TEMP/mcpb-cli" --ignore-scripts --no-audit --no-fund "@anthropic-ai/mcpb@${MCPB_VERSION}"
           mcpb="$RUNNER_TEMP/mcpb-cli/node_modules/.bin/mcpb"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.8
+
+41 tools with the same names. Improved: the package no longer ships unused screenshots, so the Claude plugin review can check every image.
+
 ## 1.21.7
 
 41 tools with the same names. Fixed: Hermes Agent now loads the GetMattered plugin connector.

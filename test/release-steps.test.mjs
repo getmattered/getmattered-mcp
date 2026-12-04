@@ -241,6 +241,6 @@ test('the Claude Desktop manifest is mcpb 0.3, runs the bridge and signs in on f
   assert.equal(manifest.server.type, 'node');
   assert.equal(manifest.server.entry_point, pkg.bin['getmattered-mcp']);
   assert.equal(manifest.server.mcp_config.env.GETMATTERED_LOGIN_ON_START, '1');
-  assert.equal(manifest.icon, 'assets/logo-400.png');
+  assert.equal(manifest.icon, 'plugins/getmattered/assets/logo.png');
   assert.deepEqual(manifest.privacy_policies, ['https://getmattered.com/legal/privacy']);
 });

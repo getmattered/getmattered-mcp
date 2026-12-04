@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="GetMattered" width="96" height="96" />
+<img src="https://getmattered.com/icon-512.png" alt="GetMattered" width="96" height="96" />
 
 # GetMattered MCP Server
 
 **Auto-Apply That Ends on an Interview**
 
 Find jobs that fit, tailor your resume and cover letter, and send each application on the employer's own hiring system, from the assistant you already use.
-
-<img src="assets/01-stop-applying-start-interviewing.png" alt="GetMattered - stop applying, start interviewing" width="820" />
 
 [![Glama quality score](https://glama.ai/mcp/servers/getmattered/getmattered-mcp/badges/score.svg)](https://glama.ai/mcp/servers/getmattered/getmattered-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.getmattered%2Fgetmattered-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=getmattered)
