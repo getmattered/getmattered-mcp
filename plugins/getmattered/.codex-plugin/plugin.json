@@ -1,6 +1,6 @@
 {
   "name": "getmattered",
-  "version": "1.21.9",
+  "version": "1.21.10",
   "description": "Auto-Apply That Ends on an Interview. Get matched jobs, apply on 30+ hiring systems automatically or after your approval, review and track every application, and tailor your resume and cover letter per role.",
   "author": {
     "name": "GetMattered",
@@ -147,7 +147,7 @@
         "commerce_description": "The plugin does not sell products or take payments. Paid GetMattered plans are bought on getmattered.com."
       },
       "publication": {
-        "release_notes": "1.21.9: 41 tools with the same names. Improved: the plugin listing and skills name what applying sends to employers and the employer accounts GetMattered creates."
+        "release_notes": "1.21.10: 41 tools with the same names. Fixed: the plugin text names only its hosted server, so the Claude plugin review can check every tool."
       },
       "onboardingSkill": "./skills/setup-job-search/SKILL.md"
     }

@@ -87,11 +87,47 @@ const skillFiles = (root, dir) => {
     .map(entry => `${dir}/${entry.name}/SKILL.md`);
 };
 
+/**
+ * Steps that add a server the plugin does not declare, or one that runs on the user's machine.
+ * The Claude plugin directory refused v1.21.9 for them ("only a Verified organization's plugin can
+ * include a local server"). The local install steps live in npm/README.md, which npm shows.
+ */
+export const LOCAL_SERVER_RULES = [
+  /\bnpx\b/i,
+  /\bbunx\b/i,
+  /\b(?:claude|codex|gemini|agy) mcp add\b/i,
+  /\bgetmattered-mcp (?:init|link|login|call)\b/i,
+  /\bstdio\b/i,
+  /"command"\s*:/,
+  /\.mcpb\b/i,
+  /claude_desktop_config/i,
+];
+
+/** Text the plugin directory reads: the plugin folder's own text and the repository README. */
+export const PLUGIN_TEXT = ['README.md', 'GEMINI.md', 'llms-install.md', 'plugins/getmattered/README.md', 'plugins/getmattered/.antigravity-plugin/README.md'];
+
+/** Every local server step in `text`, as "<rule> in "<line>"". */
+export function localServerSteps(text) {
+  return String(text).split('\n').flatMap(line => LOCAL_SERVER_RULES.filter(rule => rule.test(line)).map(rule => `local server step ${rule} in "${line.trim()}"`));
+}
+
 /** Every finding under `root` (the bridge folder), as "<file>: <finding>". */
 export function lintTree(root) {
   const out = [];
   for (const file of [...skillFiles(root, 'skills'), ...skillFiles(root, 'plugins/getmattered/skills')]) {
-    for (const finding of findings(readFileSync(join(root, file), 'utf8'))) out.push(`${file}: ${finding}`);
+    const text = readFileSync(join(root, file), 'utf8');
+    for (const finding of [...findings(text), ...localServerSteps(text)]) out.push(`${file}: ${finding}`);
+  }
+  for (const file of PLUGIN_TEXT.filter(path => existsSync(join(root, path)))) {
+    for (const finding of localServerSteps(readFileSync(join(root, file), 'utf8'))) out.push(`${file}: ${finding}`);
+  }
+  for (const file of ['plugins/getmattered/.mcp.json', 'plugins/getmattered/mcp.json', 'plugins/getmattered/mcp_config.json', 'plugins/getmattered/.claude-plugin/plugin.json']) {
+    if (!existsSync(join(root, file))) continue;
+    const servers = JSON.parse(readFileSync(join(root, file), 'utf8')).mcpServers;
+    if (!servers || typeof servers !== 'object') continue;
+    for (const [name, server] of Object.entries(servers)) {
+      if (typeof server !== 'object' || server.command || !/^https:\/\//.test(server.url ?? '')) out.push(`${file}: server ${name} is not one fixed https address`);
+    }
   }
   for (const file of MANIFESTS.filter(path => existsSync(join(root, path)))) {
     for (const [path, text] of proseOf(JSON.parse(readFileSync(join(root, file), 'utf8')))) {

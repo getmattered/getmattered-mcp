@@ -181,9 +181,14 @@ jobs:
           npm test
           npm run verify:package
 
+      # npm shows npm/README.md, which holds the local install steps (init, link, the stdio
+      # bridge). The repository README.md stays plugin-safe: the Claude plugin directory reads it
+      # and refuses a plugin whose text adds a local server (v1.21.9). The .mcpb stage below
+      # copies the same npm README.
       - name: Pack the npm tarball and the OpenAI package
         if: steps.newer.outputs.superseded_by == ''
         run: |
+          cp npm/README.md README.md
           npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/release"
           node scripts/openai-package.mjs "$RUNNER_TEMP/release"
 

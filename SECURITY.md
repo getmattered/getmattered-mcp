@@ -8,7 +8,7 @@ Say what you found and where: the hosted server at `mcp.getmattered.com`, the `g
 
 ## What this repository holds
 
-- The stdio bridge in `src/`. It forwards MCP messages to the hosted server without changing them. `getmattered-mcp login` signs in through the browser (OAuth with PKCE) and saves the sign-in to `~/.config/getmattered/credentials.json`, readable only by your user.
+- The npm package source in `src/`. It forwards MCP messages to the hosted server without changing them. Its login command signs in through the browser (OAuth with PKCE) and saves the sign-in to `~/.config/getmattered/credentials.json`, readable only by your user.
 - The plugin, the skills and the listing manifests.
 
 The hosted server runs on Cloudflare Workers. Its source is not public. Reports about it go to the same address.

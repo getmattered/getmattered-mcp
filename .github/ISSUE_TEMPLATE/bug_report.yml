@@ -21,7 +21,7 @@ body:
       label: How it is connected
       options:
         - Remote server address (mcp.getmattered.com/mcp)
-        - npm bridge (npx getmattered-mcp)
+        - npm package (getmattered-mcp)
         - Claude Desktop extension (.mcpb)
         - Plugin or skills
         - Not sure
@@ -31,7 +31,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: The output of `npx getmattered-mcp --version`, or the plugin version. Leave it empty for the remote address.
+      description: The npm package or plugin version. Leave it empty for the remote address.
   - type: input
     id: tool
     attributes:

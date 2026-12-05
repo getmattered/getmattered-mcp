@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.10
+
+41 tools with the same names. Fixed: the plugin text names only its hosted server, so the Claude plugin review can check every tool.
+
 ## 1.21.9
 
 41 tools with the same names. Improved: the plugin listing and skills name what applying sends to employers and the employer accounts GetMattered creates.
@@ -38,7 +42,7 @@
 
 ## 1.21.0
 
-41 tools with the same names. New: npx getmattered-mcp init adds GetMattered to Claude Code, Codex, Claude Desktop and Cursor. It keeps every other server and backs up each file it changes. npx getmattered-mcp link signs you in, or shows the account already signed in.
+41 tools with the same names. New: the npm package gains an init command that writes the GetMattered entry into an app's own config. It keeps every other server and backs up each file it changes. A link command signs you in, or shows the account already signed in.
 
 ## 1.20.2
 
@@ -130,16 +134,15 @@ track-applications and using-getmattered follow these rules.
 ## 1.14.1
 
 The hosted server is unchanged. The bridge now reads only `GETMATTERED_TOKEN` and
-`~/.config/getmattered/credentials.json`. A setup saved under the earlier name must sign in
-again: run `getmattered-mcp login`, or set `GETMATTERED_TOKEN`.
+`~/.config/getmattered/credentials.json`. A setup saved under the earlier name signs in
+again.
 
 ## 1.14.0
 
 The hosted server lists the same 40 tools as 1.13.0, with the same names and schemas. Server
 instructions and tool descriptions are shorter.
 
-The stdio bridge drops the command and the endpoint variable from before the rename. Run
-`getmattered-mcp` and set `GETMATTERED_MCP_URL`.
+The npm package drops the command name and the endpoint variable from before the rename.
 
 ## 1.13.0
 
