@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.9
+
+41 tools with the same names. Improved: the plugin listing and skills name what applying sends to employers and the employer accounts GetMattered creates.
+
 ## 1.21.8
 
 41 tools with the same names. Improved: the package no longer ships unused screenshots, so the Claude plugin review can check every image.

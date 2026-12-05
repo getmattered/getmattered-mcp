@@ -1,7 +1,7 @@
 {
   "name": "getmattered",
   "description": "Auto-Apply That Ends on an Interview. Connects Claude Code to the hosted GetMattered MCP server.",
-  "version": "1.21.8",
+  "version": "1.21.9",
   "author": {
     "name": "GetMattered",
     "email": "ava@getmattered.com",
@@ -11,6 +11,7 @@
   "privacyPolicyUrl": "https://getmattered.com/legal/privacy",
   "repository": "https://github.com/getmattered/getmattered-mcp",
   "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
   "mcpServers": {
     "getmattered": {
       "type": "http",

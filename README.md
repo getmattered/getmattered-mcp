@@ -95,7 +95,14 @@ Exit code 0 means success, 1 means the tool reported an error, and 2 means you a
 
 ## Privacy
 
-Your resume and profile stay on your GetMattered account. Tools read and write that account and nothing else. The [privacy policy](https://getmattered.com/legal/privacy) and [terms](https://getmattered.com/legal/terms) are the binding statement.
+- GetMattered keeps your resume and profile on your GetMattered account.
+- When you apply, it sends your resume, cover letter and form answers to the employer's own hiring system.
+- If the employer needs an account (Workday, for example), GetMattered creates it. It reads the verification email through your relay inbox.
+- The reply and follow-up tools send email from your relay address or your connected Gmail or Outlook. Your assistant shows you the exact email and asks before it goes out.
+- You choose the control. Your assistant sends a job you name after you say yes, or you review and approve each application first. Auto Apply (top plan) sends new matches with no per-job review.
+- Our AI providers, through OpenRouter, read your resume and job emails to find jobs and apply for you. We never sell your data or use it to train AI.
+
+The [privacy policy](https://getmattered.com/legal/privacy) and [terms](https://getmattered.com/legal/terms) are the binding statement.
 
 ## Support
 

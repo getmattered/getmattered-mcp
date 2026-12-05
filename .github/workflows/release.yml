@@ -25,9 +25,9 @@
 #              upload the previous issue left unticked carries into the new one.
 #              The issue ends with "Versions everywhere": every surface the release
 #              must show, its owner and its fix (.github/scripts/versions-everywhere.mjs).
-#   lobehub   after publish, the `release` environment for LOBEHUB_CREDENTIALS only,
-#              no id-token: `lhm plugin update`. No secret prints SKIPPED; a failure
-#              warns and never fails the release, which is already out.
+#   lobehub   after publish, no environment, no id-token: `lhm plugin update`, then writes a sign-in
+#              that lhm rotated back to LOBEHUB_CREDENTIALS. A failure fails this job
+#              only, never the release, which is already out.
 #   listings-xai  after publish, no environment, no secret: runs xAI's own index
 #              scripts on our fork branch and hands the commit on as a git bundle.
 #   listings   after publish, the `release-forks` environment (v* tags and main): updates
@@ -65,8 +65,14 @@
 #             mcp-publisher takes it only as --private-key, so it sits in the argv
 #             of one step on a throwaway runner; GitHub masks it in the log.
 #   GitHub    the built-in GITHUB_TOKEN.
-#   LobeHub   LOBEHUB_CREDENTIALS, an environment secret of `release`: the
+#   LobeHub   LOBEHUB_CREDENTIALS, a repository secret: the
 #             ~/.lobehub-market/user-credentials.json that `lhm login` wrote.
+#             LOBEHUB_WRITEBACK_TOKEN, a repository secret: a fine-grained token for
+#             this repo only, Secrets read/write and nothing else (keychain
+#             github-lobehub-writeback). lhm refresh tokens are single use, so the
+#             job saves the rotated file back with it. It cannot write an
+#             environment secret, so LOBEHUB_CREDENTIALS is never one (4 Dec 2026:
+#             a stale `release` copy shadowed the fresh repository secret).
 #   forks     XAI_FORK_DEPLOY_KEY, DOCKER_FORK_DEPLOY_KEY, CLINE_FORK_DEPLOY_KEY,
 #             environment secrets of `release-forks`: SSH deploy keys with write
 #             access to one fork each. Backed up in the macOS keychain
@@ -420,7 +426,6 @@ jobs:
     needs: publish
     if: needs.publish.outputs.superseded_by == ''
     runs-on: ubuntu-24.04
-    environment: release
     timeout-minutes: 10
     permissions:
       contents: read
@@ -435,15 +440,16 @@ jobs:
         with:
           node-version: '22'
 
-      # lhm reads ~/.lobehub-market/user-credentials.json. It may rotate the refresh
-      # token. The job runs after publish, so a failure here never blocks npm or the
-      # registry, but it fails (exit 1) on a missing secret, a failed update or a
-      # rotated sign-in, so GetMattered's hourly watch pages within the hour instead
-      # of 24 h later as "behind". Re-save a rotated LOBEHUB_CREDENTIALS from the
-      # keychain with `gh secret set LOBEHUB_CREDENTIALS --repo getmattered/getmattered-mcp`.
+      # lhm reads ~/.lobehub-market/user-credentials.json and may rotate the
+      # refresh token, which is single use. When the file changed, the job writes it
+      # back to LOBEHUB_CREDENTIALS, whether the update passed or failed, so the next
+      # release signs in. The job runs after publish, so a failure here never blocks
+      # npm or the registry. It fails (exit 1) on a missing secret, a failed update or
+      # a failed write-back, so GetMattered's hourly watch pages within the hour.
       - name: Push the version to LobeHub
         env:
           LOBEHUB_CREDENTIALS: ${{ secrets.LOBEHUB_CREDENTIALS }}
+          LOBEHUB_WRITEBACK_TOKEN: ${{ secrets.LOBEHUB_WRITEBACK_TOKEN }}
           LHM_VERSION: '0.0.46'
         run: |
           if [ -z "$LOBEHUB_CREDENTIALS" ]; then
@@ -452,34 +458,41 @@ jobs:
             exit 1
           fi
           creds="$HOME/.lobehub-market/user-credentials.json"
-          rotated="$RUNNER_TEMP/lhm-rotated"
+          before="$(printf '%s' "$LOBEHUB_CREDENTIALS" | sha256sum | cut -d' ' -f1)"
           set +e
           (
             set -e
             install -d -m 700 "$HOME/.lobehub-market"
             install -m 600 /dev/null "$creds"
             printf '%s' "$LOBEHUB_CREDENTIALS" > "$creds"
-            before="$(sha256sum "$creds" | cut -d' ' -f1)"
             npm install --prefix "$RUNNER_TEMP/lhm" --ignore-scripts --no-audit --no-fund "@lobehub/market-cli@${LHM_VERSION}"
             lhm="$RUNNER_TEMP/lhm/node_modules/.bin/lhm"
             mkdir -p "$RUNNER_TEMP/lhm-init"
             "$lhm" plugin init --url https://mcp.getmattered.com/mcp --dir "$RUNNER_TEMP/lhm-init" --force
             node scripts/release-steps.mjs lobehub "$RUNNER_TEMP/lhm-init/lhm.plugin.json" "$RUNNER_TEMP/lhm-update/lhm.plugin.json"
             "$lhm" plugin update --dir "$RUNNER_TEMP/lhm-update"
-            if [ "$before" != "$(sha256sum "$creds" | cut -d' ' -f1)" ]; then touch "$rotated"; fi
           )
           status=$?
+          writeback=0
+          if [ -s "$creds" ] && [ "$before" != "$(sha256sum "$creds" | cut -d' ' -f1)" ]; then
+            # A file lhm left half written is never saved over a secret that may still work.
+            if [ -n "$LOBEHUB_WRITEBACK_TOKEN" ] && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$creds" && GH_TOKEN="$LOBEHUB_WRITEBACK_TOKEN" gh secret set LOBEHUB_CREDENTIALS --repo "$GITHUB_REPOSITORY" < "$creds"; then
+              echo "- LobeHub: lhm rotated its sign-in; saved back to LOBEHUB_CREDENTIALS" >> "$GITHUB_STEP_SUMMARY"
+            else
+              writeback=1
+            fi
+          fi
           rm -rf "$HOME/.lobehub-market"
+          if [ "$writeback" -ne 0 ]; then
+            echo "::error::LobeHub rotated its sign-in and the write-back failed: the stored LOBEHUB_CREDENTIALS no longer works. Check LOBEHUB_WRITEBACK_TOKEN, then run lhm login and save the file with gh secret set."
+            echo "- LobeHub: sign-in rotated, write-back FAILED; re-save LOBEHUB_CREDENTIALS" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "$status" -ne 0 ]; then
             echo "::error::LobeHub update failed (exit $status). The release itself is published."
             echo "- LobeHub: FAILED (exit $status); the release itself is published" >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
-          if [ -f "$rotated" ]; then
-            echo "::error::LobeHub took ${TAG#v} but rotated its sign-in: the stored LOBEHUB_CREDENTIALS no longer works. Save a fresh user-credentials.json as LOBEHUB_CREDENTIALS before the next release."
-            echo "- LobeHub: pushed ${TAG#v}, but the sign-in rotated; re-save LOBEHUB_CREDENTIALS" >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+          if [ "$writeback" -ne 0 ]; then exit 1; fi
           echo "- LobeHub: lhm reported ${TAG#v}; read-back follows" >> "$GITHUB_STEP_SUMMARY"
 
       # lhm's own success line is not proof: on 13 Nov 2026 it printed "Updated

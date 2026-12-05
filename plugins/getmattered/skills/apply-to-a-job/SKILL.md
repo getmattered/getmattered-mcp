@@ -1,6 +1,6 @@
 ---
 name: apply-to-a-job
-description: Send a real job application with GetMattered. It tailors the resume and cover letter, then fills in and submits the employer's own hiring form (Workday, Greenhouse, Lever, Ashby, Workable and 20+ more hiring systems). Use this skill whenever the user wants to apply to a job, send or submit an application, auto-apply, says "go ahead and apply" or "yes" to a match, or pastes a job link and says apply.
+description: Send a real job application with GetMattered. It tailors the resume and cover letter, then fills in and submits the employer's own hiring form (Workday, Greenhouse, Lever, Ashby, Workable and 20+ more hiring systems). Where the hiring system needs an account, GetMattered creates it and reads the verification email itself. Use this skill whenever the user wants to apply to a job, send or submit an application, auto-apply, says "go ahead and apply" or "yes" to a match, or pastes a job link and says apply.
 ---
 
 # Apply to a job
@@ -9,7 +9,7 @@ Start here. Call `getmattered_get_account`. If no resume is on file, ask for it 
 
 1. Pick the job and the mode for `getmattered_apply`. Leave `mode` out so the user's setting decides. Pass `mode: "review"` only when the user asks to review first, and `mode: "auto"` only when they ask to skip review. The answer says which mode it used.
 2. Check the plan. Call `getmattered_get_account` to see how many applications are left. A free account gets five free applications in all. The website, the apps and every assistant count the same five. If the account says it cannot use them, say so. After the fifth, pass on the tool's message as written and link https://getmattered.com/pricing. Never buy a plan or tokens.
-3. Confirm once before a send. Name the job, the company and the mode. An application sent in auto mode goes out under the user's name and cannot be withdrawn. One clear yes can cover a list of jobs the user named, but never a job they have not seen.
+3. Confirm once before a send. Name the job, the company and the mode. An application sent in auto mode goes out under the user's name and cannot be withdrawn. In chat, one clear yes can cover a list of jobs the user named, but never a job they have not seen. Auto Apply, once the user turns it on, sends new matches with no per-job yes.
 4. Call `getmattered_apply`. For several jobs under one yes, pass up to 10 in `job_match_ids`: the answer has outcome batch, with one result per job. The server may also ask the user in its own confirmation form. If the user says no there, nothing is sent.
 5. Report only what the tool returned. Never say the application landed until `getmattered_get_applications` marks it employer confirmed. A submit click is not proof.
 6. If it is held for review, use the review-and-send skill.

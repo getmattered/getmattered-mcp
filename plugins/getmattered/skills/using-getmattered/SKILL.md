@@ -39,7 +39,7 @@ Also get approval before any call that uses tokens. A no in the server's own con
 
 ## When GetMattered cannot apply
 
-GetMattered applies on the employer's own hiring system. When it cannot apply, nothing is sent: tell the user the reason, then offer the closest job GetMattered can apply to from `getmattered_get_matches`. With a `trackingUrl`, the job stays on the user's board, and GetMattered tells the user once it can send it. Profile fields are added once, on the profile, not per application.
+GetMattered applies on the employer's own hiring system. Where the hiring system needs an account, GetMattered creates it and reads the verification email itself. When it cannot apply, nothing is sent: tell the user the reason, then offer the closest job GetMattered can apply to from `getmattered_get_matches`. With a `trackingUrl`, the job stays on the user's board, and GetMattered tells the user once it can send it. Profile fields are added once, on the profile, not per application.
 
 ## After each result
 
