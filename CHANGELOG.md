@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0
+
+41 tools with the same names. Added: an optional context argument, plus build and exception events on every tool.
+
 ## 1.21.10
 
 41 tools with the same names. Fixed: the plugin text names only its hosted server, so the Claude plugin review can check every tool.
