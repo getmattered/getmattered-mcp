@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.23.0
+
+42 tools. New tools: getmattered_report_missing_capability. Changed: Capture the calling model and missing capabilities in PostHog. Fixed: llm_model needs a digit, so a name never passes as a model.
+
 ## 1.22.0
 
 41 tools with the same names. Added: an optional context argument, plus build and exception events on every tool.
