@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.25.0
+
+Still 20 tools with the same names. New: get_matches shows a matches card in chat apps that support MCP Apps, and the setup skills take a new user from sign-up to the first applications. Fixed: each tool's label, hints and description agree. Every text a client reads names only the 20 listed tools. After an applied or no-response stage, the next step is the recruiter inbox. The sign-in page shows each client's official logo, Poke included.
+
 ## 1.24.0
 
 20 tools, down from 42. Each tool description opens with [Read], [Write] or [Sensitive write]. Changed: getmattered_get_account takes include for the application profile, saved searches and resume link; getmattered_get_applications takes include_due_follow_ups; the resume, cover letter and interview tools take a job_url. Older tool names still work.
