@@ -1,6 +1,6 @@
 {
   "name": "getmattered",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "description": "Auto-Apply That Ends on an Interview. Get matched jobs, apply on 30+ hiring systems automatically or after your approval, review and track every application, and tailor your resume and cover letter per role.",
   "author": {
     "name": "GetMattered",
@@ -117,8 +117,8 @@
             {
               "description": "List the keywords a job description screens for.",
               "prompt": "What does this posting screen for? Backend Engineer: Go, Kubernetes, PostgreSQL, 4+ years, on-call rotation, fintech experience preferred.",
-              "tools_triggered": "getmattered_analyze_job_description",
-              "expected_behavior": "Lists the keywords the posting screens for, split into must-have and nice-to-have, with a category and an importance score for each keyword."
+              "tools_triggered": "getmattered_score_resume",
+              "expected_behavior": "Lists the keywords the posting screens for that the resume matches and misses, with an ATS score and suggestions. Without a resume on file it asks for one."
             },
             {
               "description": "Prepare for an interview at a named company.",
@@ -147,7 +147,7 @@
         "commerce_description": "The plugin does not sell products or take payments. Paid GetMattered plans are bought on getmattered.com."
       },
       "publication": {
-        "release_notes": "1.23.0: 42 tools. New tools: getmattered_report_missing_capability. Changed: Capture the calling model and missing capabilities in PostHog. Fixed: llm_model needs a digit, so a name never passes as a model."
+        "release_notes": "1.24.0: 20 tools, down from 42. Each tool description opens with [Read], [Write] or [Sensitive write]. Changed: getmattered_get_account takes include for the application profile, saved searches and resume link; getmattered_get_applications takes include_due_follow_ups; the resume, cover letter and interview tools take a job_url. Older tool names still work."
       },
       "onboardingSkill": "./skills/setup-job-search/SKILL.md"
     }

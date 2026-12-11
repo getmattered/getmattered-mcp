@@ -36,7 +36,7 @@ Five free applications from ChatGPT, Claude or any MCP client. Upgrade any time 
 
 ## Plugin and skills
 
-This repository is also a plugin marketplace and a Gemini CLI extension, with fourteen job-search skills in `plugins/getmattered/skills`. The plugin declares one server, the hosted address above.
+This repository is also a plugin marketplace and a Gemini CLI extension, with eleven job-search skills in `plugins/getmattered/skills`. The plugin declares one server, the hosted address above.
 
 Claude Code: `claude plugin marketplace add getmattered/getmattered-mcp`, then `claude plugin install getmattered@getmattered`. Enable auto-update for the getmattered marketplace in /plugin > Marketplaces to receive each new release.
 

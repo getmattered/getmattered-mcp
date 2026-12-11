@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.24.0
+
+20 tools, down from 42. Each tool description opens with [Read], [Write] or [Sensitive write]. Changed: getmattered_get_account takes include for the application profile, saved searches and resume link; getmattered_get_applications takes include_due_follow_ups; the resume, cover letter and interview tools take a job_url. Older tool names still work.
+
 ## 1.23.0
 
 42 tools. New tools: getmattered_report_missing_capability. Changed: Capture the calling model and missing capabilities in PostHog. Fixed: llm_model needs a digit, so a name never passes as a model.

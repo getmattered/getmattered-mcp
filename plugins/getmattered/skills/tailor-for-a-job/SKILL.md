@@ -7,10 +7,9 @@ description: Score and tailor the user's resume to one job posting with GetMatte
 
 These tools use tokens. Get approval for the calls the user asked for, and run only those. Do not buy tokens or upgrade a plan.
 
-1. Get the full job description and the resume text.
-2. Keywords and requirements: `getmattered_analyze_job_description`.
-3. An ATS score: `getmattered_score_resume`. A score is an estimate, not an employer decision.
-4. A rewrite: `getmattered_optimize_resume`. Check it against the original and flag anything the user needs to check.
+1. Get the job description and the resume text.
+2. Keywords and an ATS score: `getmattered_score_resume`. It takes the posting pasted or as a `job_url`. A score is an estimate, not an employer decision.
+3. A rewrite: `getmattered_optimize_resume`. Check it against the original and flag anything the user needs to check.
 5. If a call is pending, report that. Do not restart it to poll.
 
 The rewrite does not replace the base resume. To apply, use apply-to-a-job, because `getmattered_apply` prepares its own materials.

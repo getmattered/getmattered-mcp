@@ -45,7 +45,7 @@ test('the package is the Codex layout of the plugin, byte for byte, and nothing 
     const files = unzip(readFileSync(path)).filter(([name]) => !name.endsWith('/'));
     const names = files.map(([name]) => name);
     assert.deepEqual(names.filter(name => !name.startsWith('skills/')), ['.codex-plugin/plugin.json', '.mcp.json', 'assets/icon.png', 'assets/logo.png']);
-    assert.equal(names.filter(name => /^skills\/[^/]+\/SKILL\.md$/.test(name)).length, 14);
+    assert.equal(names.filter(name => /^skills\/[^/]+\/SKILL\.md$/.test(name)).length, 11);
     for (const [name, bytes] of files) assert.deepEqual(bytes, readFileSync(join(ROOT, PLUGIN_DIR, name)), name);
     assert.equal(names.includes('plugin.json') || names.includes('mcp.json'), false);
   } finally {

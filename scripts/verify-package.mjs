@@ -35,7 +35,7 @@ const packed = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--ignore-sc
 const pack = Array.isArray(packed) ? packed[0] : packed[pkg.name];
 const files = new Set(pack.files.map(file => file.path));
 const skills = readdirSync(`${root}/skills`, { withFileTypes: true }).filter(entry => entry.isDirectory());
-assert.equal(skills.length, 14, 'Expected the fourteen job-search workflows');
+assert.equal(skills.length, 11, 'Expected the eleven job-search workflows');
 for (const skill of skills) assert.ok(files.has(`${root}/skills/${skill.name}/SKILL.md`), `Missing packaged skill: ${skill.name}`);
 const onboardingSkill = portable.extensions['com.openai'].onboardingSkill;
 assert.equal(onboardingSkill, './skills/setup-job-search/SKILL.md');
