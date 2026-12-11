@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26.0
+
+Still 20 tools with the same names. New: get_account says how many applications are left on the plan this week or this month.
+
 ## 1.25.0
 
 Still 20 tools with the same names. New: get_matches shows a matches card in chat apps that support MCP Apps, and the setup skills take a new user from sign-up to the first applications. Fixed: each tool's label, hints and description agree. Every text a client reads names only the 20 listed tools. After an applied or no-response stage, the next step is the recruiter inbox. The sign-in page shows each client's official logo, Poke included.
