@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28.0
+
+29 tools. New tools: getmattered_create_saved_search, getmattered_delete_saved_search, getmattered_draft_follow_up, getmattered_record_follow_up, getmattered_send_follow_up, getmattered_set_application_stage, getmattered_share_resume_pdf, getmattered_translate_resume, getmattered_update_saved_search. Changed: every action a new client could not reach is a tool of its own again, and every old name still answers. A refused resume edit names the tool to call next, and paired tools say when to use the other one.
+
 ## 1.27.0
 
 Still 20 tools with the same names. New: when an application stops on a question only the user can answer, get_applications lists those details as data, ready to save. report_missing_capability now asks for one short sentence.
