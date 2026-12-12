@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.27.0
+
+Still 20 tools with the same names. New: when an application stops on a question only the user can answer, get_applications lists those details as data, ready to save. report_missing_capability now asks for one short sentence.
+
 ## 1.26.0
 
 Still 20 tools with the same names. New: get_account says how many applications are left on the plan this week or this month.
