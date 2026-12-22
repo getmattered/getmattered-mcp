@@ -46,7 +46,7 @@ Gemini CLI: `gemini extensions install https://github.com/getmattered/getmattere
 
 ## Watch the demo
 
-[![GetMattered demo: AI auto-apply to jobs that ends on an interview](https://img.youtube.com/vi/V6Pb_Qvn0as/maxresdefault.jpg)](https://www.youtube.com/watch?v=V6Pb_Qvn0as)
+[![GetMattered demo: AI auto-apply to jobs that ends on an interview](https://img.youtube.com/vi/8Nf6ELL98ds/maxresdefault.jpg)](https://www.youtube.com/watch?v=8Nf6ELL98ds)
 
 ## Privacy
 
